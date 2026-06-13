@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kira Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Courier New', monospace;
+}
+
+body{
+    min-height:100vh;
+    background:#020202;
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.red-light{
+    position:absolute;
+    top:-120px;
+    right:180px;
+    width:180px;
+    height:350px;
+    background:red;
+    filter:blur(80px);
+    opacity:0.45;
+    animation:pulse 3s infinite alternate;
+}
+
+.content{
+    width:650px;
+    text-align:left;
+    animation:fade 2s ease;
+}
+
+h1{
+    font-size:16px;
+    letter-spacing:3px;
+    color:#777;
+    margin-bottom:25px;
+}
+
+.rule{
+    margin-bottom:28px;
+    animation:slide 1.5s ease;
+}
+
+.rule h2{
+    font-size:15px;
+    color:white;
+    margin-bottom:8px;
+    text-transform:uppercase;
+}
+
+.rule p{
+    font-size:12px;
+    color:#888;
+    line-height:1.7;
+    max-width:520px;
+}
+
+.book{
+    width:180px;
+    height:260px;
+    background:#090909;
+    border:1px solid #333;
+    position:absolute;
+    right:110px;
+    top:260px;
+    box-shadow:0 0 25px rgba(255,0,0,0.25);
+    transform:rotate(2deg);
+    animation:float 3s infinite ease-in-out;
+}
+
+.book::before{
+    content:"DEATH NOTE";
+    position:absolute;
+    top:25px;
+    left:18px;
+    font-size:18px;
+    color:#d8d8d8;
+    letter-spacing:2px;
+}
+
+.book::after{
+    content:"The human whose name is written in this note shall die.";
+    position:absolute;
+    top:80px;
+    left:18px;
+    right:18px;
+    font-size:9px;
+    line-height:1.6;
+    color:#777;
+}
+
+.mouse{
+    position:absolute;
+    color:white;
+    font-size:30px;
+    animation:click 1s infinite;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes slide{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(2deg);
+    }
+    50%{
+        transform:translateY(-15px) rotate(2deg);
+    }
+    100%{
+        transform:translateY(0) rotate(2deg);
+    }
+}
+
+@keyframes pulse{
+    from{
+        opacity:0.25;
+    }
+    to{
+        opacity:0.6;
+    }
+}
+
+@keyframes click{
+    0%,100%{
+        transform:scale(1);
+        opacity:1;
+    }
+    50%{
+        transform:scale(0.8);
+        opacity:0.5;
+    }
+}
+
+@media(max-width:800px){
+    body{
+        overflow:auto;
+    }
+
+    .container{
+        padding:40px 25px;
+        align-items:flex-start;
+    }
+
+    .content{
+        width:100%;
+    }
+
+    .book{
+        position:relative;
+        right:auto;
+        top:auto;
+        margin:30px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="red-light"></div>
+
+    <div class="content">
+        <h1>DEATH NOTE</h1>
+
+        <div class="rule">
+            <h2>DAY THEY WILL DIE</h2>
+            <p>
+                The Death Note will not affect those less than 780 days old.
+            </p>
+        </div>
+
+        <div class="rule">
+            <h2>THE DEATH NOTE WILL NOT AFFECT THOSE LESS THAN 780 DAYS OLD</h2>
+            <p>
+                The notebook can only work when the writer has the person's face in mind.
+            </p>
+        </div>
+
+        <div class="rule">
+            <h2>THE CAUSE OF DEATH</h2>
+            <p>
+                If the cause of death is written within 40 seconds of writing the person's name,
+                it will happen.
+            </p>
+        </div>
+
+        <div class="rule">
+            <h2>AFTER WRITING THE CAUSE OF DEATH</h2>
+            <p>
+                Details of the death should be written in the next 6 minutes and 40 seconds.
+            </p>
+        </div>
+    </div>
+
+    <div class="book"></div>
+    <div class="mouse">☝</div>
+
+</div>
+
+</body>
+</html>
